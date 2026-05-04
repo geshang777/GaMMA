@@ -1,0 +1,1 @@
+La canción se canta en francés.

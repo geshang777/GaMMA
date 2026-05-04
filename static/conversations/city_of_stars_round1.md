@@ -1,0 +1,1 @@
+The whistle is featured prominently in two sections of the song. It first appears during the instrumental introduction, from approximately 0:22 to 0:33, where it plays a simple, memorable melody over the piano chords. It then returns for the outro section, starting around 1:18 and continuing until the end of the piece, reprising its melodic theme as the music fades out.

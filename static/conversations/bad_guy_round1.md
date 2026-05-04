@@ -1,0 +1,1 @@
+This song is not suitable for a cute pet video. Its dark, edgy, and confident tone would clash with the lighthearted and playful nature typically associated with cute pet videos.

@@ -1,0 +1,1 @@
+The guitar is not present in this recording. The primary harmonic and melodic accompaniment is provided by a piano, which plays chords and arpeggiated figures throughout the piece.

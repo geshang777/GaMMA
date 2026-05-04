@@ -1,0 +1,1 @@
+The most repeated lyrical phrase is "City of stars." It appears twice in the first verse, establishing it as a central motif for the song's theme.

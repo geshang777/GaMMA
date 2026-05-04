@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GaMMA: Towards Joint Global-Temporal Music Understanding in Large Multimodal Models</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet" />
+  <link rel="stylesheet" href="./static/css/bulma.min.css" />
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css" />
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css" />
+  <link rel="stylesheet" href="./static/css/index.css" />
+  <link rel="icon" type="image/png" href="./static/images/gamma_logo.png" />
+  <link rel="shortcut icon" type="image/png" href="./static/images/gamma_logo.png" />
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/bulma-carousel.min.js"></script>
+  <script defer src="./static/js/bulma-slider.min.js"></script>
+  <script defer src="./static/js/index.js"></script>
+  <style>
+    body {
+      background: #fff;
+      color: #1f2328;
+    }
+    .container { max-width: 1600px; margin: 0 auto; }
+    .hero-body { padding: 2.25rem 1.5rem 1rem; }
+
+    .container.is-max-desktop { max-width: 1240px; margin-bottom: 48px; }
+    .columns { display: flex; }
+    .columns.is-centered { justify-content: center; }
+    .column { flex: 1 1 auto; }
+    .has-text-centered { text-align: center; }
+
+    .publication-title {
+      font-family: "Google Sans", "Noto Sans", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .publication-venue-container { margin-top: 18px; margin-bottom: 22px; }
+    .publication-venue { color: #6b7280; }
+    .subtitle.is-4 { font-size: 22px; font-weight: 700; margin: 0; }
+    .title.is-1 { margin: 0; }
+
+    .publication-header { margin-bottom: 0; }
+    .publication-authors {
+      font-family: "Google Sans", "Noto Sans", sans-serif;
+      font-size: 20px;
+      line-height: 1.65;
+      margin-top: 18px;
+    }
+    .publication-authors a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .publication-authors a:hover { text-decoration: underline; }
+    .author-block { display: inline-block; margin: 0 6px; }
+    .publication-affiliations {
+      font-family: "Google Sans", "Noto Sans", sans-serif;
+      font-size: 18px;
+      color: #4b5563;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+    .publication-affiliations .affiliation-block { display: inline-block; margin: 0 12px; }
+    .publication-footnote {
+      font-family: "Google Sans", "Noto Sans", sans-serif;
+      font-size: 16px;
+      color: #4b5563;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .publication-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .link-block { display: inline-flex; }
+    .publication-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #111827;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Google Sans", "Noto Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .publication-link:hover {
+      background: #1f2937;
+      transform: translateY(-1px);
+    }
+    .external-link.button.is-normal.is-rounded.is-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .publication-link .icon {
+      width: 18px;
+      text-align: center;
+      font-size: 15px;
+    }
+    .publication-link .icon svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      fill: currentColor;
+    }
+    .info-section {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+    .info-section.is-alt {
+      background: #f5f5f5;
+    }
+    .info-section .columns.is-centered { justify-content: center; }
+    .info-section .column.is-four-fifths { flex: 0 1 80%; max-width: 80%; }
+    .publication-image.is-narrow img {
+      width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .quant-section-title {
+      margin-bottom: 1.5rem;
+    }
+    .quant-results-carousel img {
+      width: 80%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .quant-carousel-wrapper.hero.is-light.is-small,
+    .quant-carousel-wrapper .hero-body {
+      background: #fff;
+    }
+
+    .page-intro { max-width: 1240px; margin: 0 auto 28px; text-align: left; font-size: 16px; line-height: 1.7; color: #374151; }
+    .page-intro p { margin: 0 0 12px; }
+    .page-intro p:last-child { margin-bottom: 0; }
+    .page-intro a { color: #2563eb; text-decoration: none; font-weight: 700; }
+    .page-intro a:hover { text-decoration: underline; }
+    .page-intro ol { margin: 0 0 0 20px; padding: 0; }
+    .page-intro li { margin: 6px 0; }
+    .publication-image { margin: 0 auto 20px; }
+    .publication-image img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+    }
+    .hover-zoom { transition: transform 0.2s ease; }
+    .hover-zoom:hover { transform: scale(1.01); }
+    .has-text-grey { color: #6b7280; }
+    .is-size-6 { font-size: 0.95rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .content.has-text-justified {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #374151;
+      text-align: justify;
+    }
+    .content.has-text-justified p { margin: 0 0 16px; }
+    .content.has-text-justified p:last-child { margin-bottom: 0; }
+    .content.has-text-justified ul {
+      margin: 0 0 16px 20px;
+      padding: 0;
+      text-align: left;
+    }
+    .content.has-text-justified li { margin: 6px 0; }
+    .content.has-text-justified .section-note {
+      margin-top: 12px;
+    }
+    .page-note { max-width: 1240px; margin: -8px auto 22px; padding: 14px 16px; text-align: left; border: 1px solid rgba(17,24,39,0.10); border-left: 4px solid #2563eb; border-radius: 12px; background: #fff; }
+    .page-note-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; color: #2563eb; }
+    .page-note-title svg { width: 18px; height: 18px; display: block; flex: 0 0 auto; }
+    .page-note-text { margin-top: 8px; font-size: 15px; line-height: 1.7; color: #111827; }
+    .page-note-text code { font-family: Consolas, Monaco, monospace; font-size: 0.95em; background: rgba(17,24,39,0.06); border: 1px solid rgba(17,24,39,0.12); padding: 2px 8px; border-radius: 8px; }
+
+    .section-intro { max-width: 1240px; margin: 0 auto 16px; }
+    .section-intro:not(.card)[id^="sec-"] { margin-top: 56px; }
+    .section-intro:not(.card)#sec-a { margin-top: 0; }
+    .section-intro-title { font-size: 22px; font-weight: 800; margin: 0; }
+    .section-intro-desc { margin: 14px 0 6px; font-size: 16px; line-height: 1.75; color: #4b5563; }
+    .btn { border: 1px solid #d0d7de; background: #fff; padding: 6px 14px; border-radius: 16px; font-size: 14px; cursor: pointer; }
+    .demo-section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .demo-section-heading .section-intro-title {
+      flex: 1 1 auto;
+    }
+    .demo-section-heading .section-intro-desc {
+      flex: 0 0 100%;
+      margin-top: 10px;
+    }
+    .demo-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .demo-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-nav-btn,
+    .demo-expand-btn {
+      border: 1px solid rgba(17,24,39,0.12);
+      background: #fff;
+      color: #111827;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .demo-nav-btn {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .demo-expand-btn {
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+    .demo-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .demo-counter {
+      min-width: 52px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4b5563;
+      font-variant-numeric: tabular-nums;
+    }
+    .is-hidden-by-demo-nav { display: none !important; }
+    .is-expanded-all .demo-nav-group { display: none; }
+
+    .card { background: #fff; border-radius: 16px; border: 1px solid rgba(17,24,39,0.08); box-shadow: 0 2px 6px rgba(0,0,0,0.1); padding: 0; margin-bottom: 24px; overflow: hidden; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 14px 18px; background: rgba(17,24,39,0.04); border-bottom: 1px solid rgba(17,24,39,0.06); }
+    .card-title { font-size: 18px; font-weight: 600; }
+    .badge { color: #2563eb; margin-right: 8px; font-weight: 600; }
+
+    .card-body { padding: 24px; }
+
+    .content { display: block; }
+
+    /* 对话区 */
+    .chat { display: flex; flex-direction: column; gap: 24px; max-width: 1240px; margin: 0 auto; }
+    .user-row { display: flex; justify-content: flex-end; }
+    .user-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; width: 100%; }
+    .user-message {
+      background: #fff;
+      color: #111827;
+      border-radius: 12px 12px 4px 12px;
+      border: 1px solid #e5e7eb;
+      padding: 12px;
+      max-width: 70%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      display: inline-block;
+      width: fit-content;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .user-question { margin-bottom: 10px; opacity: 1; }
+
+    .audio-attachment { border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); overflow: hidden; }
+
+    .audio-card {
+      width: 350px; height: 350px; border-radius: 14px; overflow: hidden;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      position: relative;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+
+    .audio-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      box-sizing: border-box;
+    }
+
+    .audio-meta { text-align: left; }
+    .song-title { font-size: 36px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .song-artist { font-size: 28px; color: rgba(255,255,255,0.85); margin-top: 6px; }
+
+    .audio-bottom { width: 100%; }
+    .audio-controls { display: flex; align-items: center; gap: 10px; }
+    .audio-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(0,0,0,0.2);
+      color: #fff;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .audio-progress { flex: 1 1 auto; height: 8px; background: rgba(255,255,255,0.28); border-radius: 999px; overflow: hidden; cursor: pointer; touch-action: none; }
+    .audio-progress-bar { height: 100%; width: 0%; background: #fff; border-radius: 999px; }
+    .audio-time { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.85); text-align: left; }
+
+    .assistant-row { display: block; }
+    .assistant-header { display: flex; align-items: center; gap: 14px; }
+    .assistant-content { margin-left: 74px; width: calc(100% - 74px); max-width: none; box-sizing: border-box; font-size: 16px; line-height: 1.6; color: #111827; }
+    .avatar { width: 60px; height: 60px; border-radius: 50%; background: #fff; border: 1px solid #d0d7de; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .avatar img { width: 72%; height: 72%; object-fit: contain; display: block; }
+    .assistant-name { font-size: 20px; font-weight: 800; }
+
+    .assistant-content.md p { margin: 0 0 12px; }
+    .assistant-content.md p:last-child { margin-bottom: 0; }
+    .assistant-content.md h1 { margin: 16px 0 10px; font-size: 22px; font-weight: 900; letter-spacing: -0.01em; }
+    .assistant-content.md h2 { margin: 16px 0 10px; font-size: 20px; font-weight: 900; letter-spacing: -0.01em; }
+    .assistant-content.md h3 { margin: 14px 0 8px; font-size: 17px; font-weight: 800; }
+    .assistant-content.md h4 { margin: 12px 0 8px; font-size: 15px; font-weight: 800; }
+    .assistant-content.md h5 { margin: 10px 0 6px; font-size: 14px; font-weight: 800; color: #374151; }
+    .assistant-content.md h6 { margin: 10px 0 6px; font-size: 14px; font-weight: 800; color: #374151; }
+    .assistant-content.md pre { margin: 12px 0; padding: 12px; background: #0d1117; color: #c9d1d9; border-radius: 10px; overflow-x: auto; }
+    .assistant-content.md code { font-family: Consolas, Monaco, monospace; font-size: 13px; }
+    .assistant-content.md :not(pre) > code { background: rgba(17,24,39,0.06); border: 1px solid rgba(17,24,39,0.12); padding: 1px 6px; border-radius: 8px; font-size: inherit; line-height: inherit; }
+    .assistant-content.md code:not(.json-code) {
+      color: #111827;
+      font-weight: 400;
+    }
+    .assistant-content.md ul { margin: 0 0 12px 20px; padding: 0; }
+    .assistant-content.md li { margin: 4px 0; }
+    .assistant-content.md .time-range { background: rgba(37,99,235,0.10); border: 1px solid rgba(37,99,235,0.22); color: #1d4ed8; padding: 0 8px; border-radius: 999px; font-weight: 800; font-variant-numeric: tabular-nums; font-size: inherit; line-height: inherit; vertical-align: baseline; display: inline-block; }
+
+    .json-block { border: 1px solid rgba(17,24,39,0.08); border-radius: 12px; overflow: hidden; background: #fff; }
+    .json-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: rgba(17,24,39,0.04); border-bottom: 1px solid rgba(17,24,39,0.06); }
+    .json-lang { font-size: 14px; font-weight: 700; color: #111827; text-transform: lowercase; }
+    .json-copy { border: 1px solid rgba(17,24,39,0.12); background: #fff; border-radius: 10px; padding: 0; cursor: pointer; color: #111827; width: 34px; height: 30px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+    .json-copy:active { transform: translateY(0.5px); }
+    .json-copy svg { width: 16px; height: 16px; display: block; }
+    .json-copy.success { background: #fff; border-color: rgba(17,24,39,0.12); }
+    .json-pre { margin: 0; padding: 0; background: #fff; color: #111827; overflow-x: auto; border-top: 1px solid rgba(17,24,39,0.06); }
+    .json-code { display: block; padding: 12px 0; font-family: Consolas, Monaco, monospace; font-size: 13px; }
+    .json-line { display: flex; gap: 12px; padding: 0 12px; }
+    .json-lno { width: 28px; flex: 0 0 auto; text-align: right; color: rgba(17,24,39,0.55); user-select: none; }
+    .json-txt { white-space: pre; }
+
+    .code { margin-top: 8px; background: #0d1117; color: #c9d1d9; border-radius: 8px; padding: 16px; font-family: Consolas, Monaco, monospace; font-size: 13px; overflow-x: auto; }
+    .code .key { color: #79c0ff; }
+    .code .string { color: #a5d6ff; }
+    .code .number { color: #79c0ff; }
+
+    .image-box img { width: 100%; border-radius: 12px; display: block; }
+
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      .publication-title { font-size: 32px; }
+      .publication-authors { font-size: 17px; }
+      .publication-affiliations { font-size: 16px; }
+      .publication-links { gap: 10px; }
+      .publication-link {
+        width: 100%;
+        justify-content: center;
+      }
+      .link-block { width: 100%; }
+      .info-section .column.is-four-fifths { max-width: 100%; flex-basis: 100%; }
+      .demo-section-heading,
+      .card-header {
+        align-items: flex-start;
+      }
+      .demo-header-controls {
+        width: 100%;
+        margin-top: 10px;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero publication-header">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+        <h1 class="title is-1 publication-title">GaMMA: Towards Joint Global-Temporal Music Understanding in Large Multimodal Models</h1>
+        <div class="publication-venue-container">
+          <p class="subtitle is-4 publication-venue">Project Page</p>
+        </div>
+
+        <div class="publication-authors">
+          <span class="author-block"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=X8Kh8uoAAAAJ" target="_blank" rel="noopener noreferrer">Zuyao You</a><sup>1,2</sup>,</span>
+          <span class="author-block"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=tSalCsMAAAAJ" target="_blank" rel="noopener noreferrer">Zhesong Yu</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=1g_R-ZcAAAAJ" target="_blank" rel="noopener noreferrer">Mingyu Liu</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=l7bdsnoAAAAJ" target="_blank" rel="noopener noreferrer">Bilei Zhu</a><sup>1</sup><sup>&dagger;</sup>,</span>
+          <span class="author-block"><a href="#">Yuan Wan</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=7t12hVkAAAAJ" target="_blank" rel="noopener noreferrer">Zuxuan Wu</a><sup>2</sup></span>
+        </div>
+
+        <div class="publication-affiliations">
+          <span class="affiliation-block"><sup>1</sup>Fudan University</span>
+          <span class="affiliation-block"><sup>2</sup>ByteDance</span>
+        </div>
+
+        <div class="publication-footnote">
+          <span><sup>&dagger;</sup>Project Lead</span>
+        </div>
+
+        <div class="publication-links">
+          <span class="link-block">
+          <a class="publication-link external-link button is-normal is-rounded is-dark" href="http://arxiv.org/abs/2605.00371" target="_blank" rel="noopener noreferrer">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zm0 2.5L16.5 7H14zM8 13h8v1.5H8zm0 3h8v1.5H8zm0-6h5v1.5H8z"/></svg>
+            </span>
+            <span>Paper</span>
+          </a>
+          </span>
+          <span class="link-block">
+          <a class="publication-link external-link button is-normal is-rounded is-dark" href="https://github.com/geshang777/GaMMA" target="_blank" rel="noopener noreferrer">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.19 1.17a11.1 11.1 0 0 1 5.8 0c2.22-1.48 3.19-1.17 3.19-1.17.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.07 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.04.78 2.1 0 1.52-.01 2.74-.01 3.11 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5"/></svg>
+            </span>
+            <span>Code</span>
+          </a>
+          </span>
+          <span class="link-block">
+          <a class="publication-link external-link button is-normal is-rounded is-dark" href="#sec-a">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v9.13A3.5 3.5 0 1 1 6.5 12c.54 0 1.05.12 1.5.34V4l10-2v8.63A3.5 3.5 0 1 1 16.5 8c.54 0 1.05.12 1.5.34V3.83z"/></svg>
+            </span>
+            <span>Demo</span>
+          </a>
+          </span>
+          <span class="link-block">
+          <a class="publication-link external-link button is-normal is-rounded is-dark" href="https://huggingface.co/collections/geshang/gamma-8b" target="_blank" rel="noopener noreferrer">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 4 6v12l8 4 8-4V6zm0 1.8 5.91 2.96L12 9.72 6.09 6.76zM5.5 8.06l5.75 2.88v9.1L5.5 17.16zm13 9.1-5.75 2.88v-9.1l5.75-2.88z"/></svg>
+            </span>
+            <span>Model</span>
+          </a>
+          </span>
+        </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section info-section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="publication-image">
+          <img src="static/images/gamma_teaser.png" alt="Overview of GaMMA qualitative capabilities." class="hover-zoom" />
+          <figcaption class="has-text-grey is-size-6 mt-2">Overview of GaMMA across multi-turn music conversation, temporal music understanding, and detailed music captioning.</figcaption>
+        </div>
+        </div>
+      </div>
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>Introducing GaMMA, a large multimodal model designed to jointly handle both global music understanding and temporal music reasoning within a unified parameter space. Built on a streamlined encoder-decoder paradigm, GaMMA combines language modeling with dual audio experts and a gated fusion mechanism to model both non-temporal musical semantics and time-dependent musical structure, while a progressive training pipeline based on pretraining, supervised fine-tuning, and reinforcement learning further strengthens instruction-following, full-song understanding, and temporal reasoning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section info-section is-alt">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+        <h2 class="title is-3">Pipeline</h2>
+        <div class="publication-image">
+          <img src="static/images/gamma_framework.png" alt="Overview of the model architecture and dataset construction pipeline of GaMMA." class="hover-zoom" />
+          <figcaption class="has-text-grey is-size-6 mt-2">Overview of the model architecture and dataset construction pipeline of GaMMA.</figcaption>
+        </div>
+        </div>
+      </div>
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>GaMMA jointly models temporal and non-temporal music understanding with dual Whisper-based audio experts, where a temporal expert captures time-dependent structure and a global expert models holistic musical semantics, and their representations are fused through a gated extractor-injector design for full-song reasoning. On the data side, the pipeline first constructs SFT data by segmenting songs into fine-grained musical structure, combining aligned music and lyrics to produce expert-verified music reports and multi-turn QA pairs across diverse musical dimensions, and then builds RL data by selecting moderately difficult questions through rollout-based pass-rate filtering and upgrading them into harder but answer-consistent candidates.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section info-section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+        <h2 class="title is-3">Qualitative Results</h2>
+        </div>
+      </div>
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>We provide a demos with audible music clips here to provide a more intuitive presentation of qualitative results related to the main paper, further demonstrating GaMMA's strong capabilities in music understanding. Note that for each music clip, only the audio is used as input; the model has no access to the song title or the artist information. Demos are organized as follows:</p>
+            <ul>
+              <li>Multi-turn Music Conversation (<a href="#sec-a">Sec. A</a>)</li>
+              <li>Multilingual Capabilities (<a href="#sec-b">Sec. B</a>)</li>
+              <li>Text-Only Conversation (<a href="#sec-c">Sec. C</a>)</li>
+              <li>Detailed Music Captioning (<a href="#sec-d">Sec. D</a>)</li>
+            </ul>
+            <!-- <p class="section-note"><strong>Note.</strong> Using Safari may cause audio to fail to load properly. We recommend using Chrome or Edge instead. Each audio may take up to 3 minutes to load, please wait a moment :)</p> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <div class="section-intro" id="sec-a">
+    <h2 class="section-intro-title">A. Multi-turn Music Conversation</h2>
+    <p class="section-intro-desc">GaMMA supports multi-turn conversations grounded in full-song audio, answering follow-up questions about musical highlights, emotional arcs, structure, and creative interpretation while keeping context across turns.</p>
+  </div>
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 1</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">What's the biggest highlight of this song?</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/wukong.jpg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Black Myth: Wukong</div>
+                      <div class="song-artist"></div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/wukong.mp3" data-duration="237"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/wukong_round1.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">If you were to summarize the "feel" of this music with three keywords, what would you choose? Please explain your reasoning for each.</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/wukong_round2.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Is there an "emotional turning point" or "climax"? How is this part foreshadowed?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/wukong_round3.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">If you were to use this song as the soundtrack for a game themed around a character from one of the Four Great Classical Novels, which character would you choose?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/wukong_round4.md"></div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 2</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">How does this song control the emotional tension in the verse and chorus sections through the arrangement of instrumentation? Please illustrate with specific timestamps.</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/golden.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Golden</div>
+                      <div class="song-artist">HUNTR/X</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/gloden.mp3" data-duration="194"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/golden_round1.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 3</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">I'm shooting a cute pet video. From which second to which second should this piece of music be used as the background music for the video?</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/bad_guy.webp'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Bad Guy</div>
+                      <div class="song-artist">Billie Eilish</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/bad_guy.mp3" data-duration="194"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/bad_guy_round1.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 4</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">What is unusual about this song?</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/boat.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">让我们荡起双桨（重金属版）</div>
+                      <div class="song-artist">suno.ai</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/boat.mp3" data-duration="171"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/boat_round1.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">What instruments are used in this song? Please list them by category: lead instruments, harmony instruments, bass instruments, and percussion instruments.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/boat_round2.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">In what scenarios is this song suitable for?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/boat_round3.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 5</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Where can you hear the whistle?</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/lalaland.jpg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">City of Stars</div>
+                      <div class="song-artist">Ryan Gosling</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/city_of_stars.mp4" data-duration="111"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/city_of_stars_round1.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Which lyric is repeated the most?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/city_of_stars_round2.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Where is the guitar?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/city_of_stars_round3.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 6</span></div>
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Create a video story script for this music.</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/espresso.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Espresso</div>
+                      <div class="song-artist">Sabrina Carpenter</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/Espresso.mp3" data-duration="175"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/espresso_round1.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 7</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Can you please analyze this song?</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url(''); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Gaussian Noise</div>
+                      <div class="song-artist"></div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/gaussian_noise_audio.mp3" data-duration="5"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/noise.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<div class="section-intro" id="sec-b">
+    <h2 class="section-intro-title">B. Multilingual Capabilities</h2>
+    <p class="section-intro-desc">GaMMA handles music understanding and discussion in multiple languages, supporting questions about meaning, lyrics, vocal attributes, and time-specific musical events across Chinese, Japanese, Spanish, and more.</p>
+  </div>
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 8</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">这首歌想表达什么？</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/south.jpg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">南方</div>
+                      <div class="song-artist">达达乐队</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/south.mp3" data-duration="271"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/south_round1.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">歌曲里面有一段呐喊将情感推向高潮，具体的时间是在哪？</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/south_round2.md"></div>
+          </div>
+
+
+        </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">描述一下这首歌的outro。</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/south_round3.md"></div>
+          </div>
+
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 9</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">この歌は何語で歌われていますか？</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/go.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">GO!</div>
+                      <div class="song-artist">CORTIS</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/GO!-CORTIS.mp3" data-duration="170"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/go_round1.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">サビが始まる時間を教えてください。</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/go_round2.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">この歌、どうしてこんなにクセになるの？</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/go_round3.md"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 10</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">¿En qué idioma está cantada esta canción?</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/tout.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Tout a changé (Rien n'a changé)</div>
+                      <div class="song-artist">Helena</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/tout.mp4" data-duration="166"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/tout_round1.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">¿Esta canción la canta un hombre o una mujer? Describe su timbre.</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/tout_round2.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Dime el tiempo de inicio y final de la segunda frase de la letra de esta canción, y tradúcela al inglés.</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/tout_round3.md"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-intro" id="sec-c">
+    <h2 class="section-intro-title">C. Text-Only Conversation</h2>
+    <p class="section-intro-desc">GaMMA provides general text-only interaction for everyday dialogue, knowledge questions, and lightweight reasoning tasks even when no music input is provided.</p>
+  </div>
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 11</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Hi, how are you today?</div>
+              </div>
+            </div>
+          </div>
+
+         <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/small_talk_round1.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Introduce the Beatles to me.</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/small_talk_round2.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">How many letter "r" in the word "strawberry"</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/small_talk_round3.md"></div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Help me make a 3-day travel itinerary for Singapore.</div>
+              </div>
+            </div>
+          </div>
+
+  
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/small_talk_round4.md"></div>
+          </div>
+
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="section-intro" id="sec-d">
+    <h2 class="section-intro-title">D. Detailed Music Captioning</h2>
+    <p class="section-intro-desc">GaMMA generates detailed music reports with fine-grained descriptions of structure, lyrics, instrumentation, harmony, and progression, providing long-form analysis grounded in the full audio content.</p>
+  </div>
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 12</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Please provide a detailed analysis of this song's structure, including the lyrics, the instruments, the chord progressions then analyze them.</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/dasies.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">DASIES</div>
+                      <div class="song-artist">Justin Bieber</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/daisies.mp3" data-duration="176"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/dasies_round1.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 13</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Please provide a detailed analysis of this song's structure, including the lyrics, the instruments, the chord progressions then analyze them.</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/let_it_be.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Let It Be</div>
+                      <div class="song-artist">The Beatles</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/let_it_be.mp3" data-duration="230"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/let_it_be_round1.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 14</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Please provide a detailed analysis of this song's structure, including the lyrics, the instruments, the chord progressions then analyze them.</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/love_is_gone.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Love Is Gone (with JOSHUA of SEVENTEEN)</div>
+                      <div class="song-artist">SLANDER</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/love_is_gone.mp3" data-duration="178"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/love_is_gone_round1.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 15</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Please provide a detailed analysis of this song's structure, including the lyrics, the instruments, the chord progressions then analyze them.</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/haunt_me.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Haunt Me</div>
+                      <div class="song-artist">Anson Seabra</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/haunt_me.mp3" data-duration="213"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/haunt_me.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 16</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Please provide a detailed analysis of this song's structure, including the lyrics, the instruments, the chord progressions then analyze them.</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/brutus.jpeg'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Brutus</div>
+                      <div class="song-artist">Em Beihold</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/brutus.mp3" data-duration="148"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/brutus.md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="card section-intro">
+    <div class="card-header">
+      <div class="card-title"><span class="badge">Demo 17</span></div>
+      <!-- <div>1/10</div> -->
+    </div>
+    <div class="card-body">
+      <div class="content">
+        <div class="chat">
+          <div class="user-row">
+            <div class="user-stack">
+              <div class="user-message">
+                <div class="user-question">Analyze this piece of music, and output the analysis results in JSON format.</div>
+              </div>
+              <div class="audio-attachment">
+                <div class="audio-card" onclick="toggleAudio(this)" style="background-image: url('static/images/covers/bad_guy.webp'); background-size: cover; background-position: center;">
+                  <div class="audio-mask">
+                    <div class="audio-meta">
+                      <div class="song-title">Bad Guy</div>
+                      <div class="song-artist">Billie Eilish</div>
+                    </div>
+                    <div class="audio-bottom">
+                      <div class="audio-controls">
+                        <button class="audio-play-btn" type="button" onclick="event.stopPropagation(); toggleAudio(this.closest('.audio-card'))">▶</button>
+                        <div class="audio-progress"><div class="audio-progress-bar"></div></div>
+                      </div>
+                      <audio preload="none" data-src="static/music/bad_guy.mp3" data-duration="194"></audio>
+                      <div class="audio-time">00:00 / 00:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assistant-row">
+            <div class="assistant-header">
+              <div class="avatar"><img src="static/images/gamma_logo.png" alt="GaMMA" /></div>
+              <div class="assistant-name">GaMMA</div>
+            </div>
+            <div class="assistant-content" data-md-src="static/conversations/bad_guy_round2.md" data-render="json"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="section info-section is-alt" id="musicbench-section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">MusicBench</h2>
+        <div class="publication-image is-narrow">
+          <img src="static/images/MusicBench.png" alt="Hierarchical evaluation dimensions in MusicBench." class="hover-zoom" />
+          <figcaption class="has-text-grey is-size-6 mt-2">Hierarchical evaluation dimensions in MusicBench, comprising 3,739 manually labeled multiple-choice questions.</figcaption>
+        </div>
+      </div>
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>MusicBench is a comprehensive benchmark for music-language models with 3,739 human-curated multiple-choice questions covering both temporal and non-temporal understanding. It is organized into two primary subsets, MusicBench-Global with 2,741 questions on global and fine-grained musical attributes such as genre, mood, instrumentation, key, BPM, melody, rhythm, and association, and MusicBench-Temporal with 998 questions focused on reasoning over time, including vocals, instruments, structure, chords, and lyrics, providing a structured evaluation of broad music understanding and temporal reasoning.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section info-section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 quant-section-title">Quantitative Results</h2>
+      </div>
+    </div>
+  </div>
+  <section class="hero is-light is-small quant-carousel-wrapper">
+    <div class="hero-body">
+      <div class="container">
+        <div id="results-carousel" class="carousel results-carousel quant-results-carousel">
+          <div class="item">
+            <img src="./static/images/muchomuisc.png" alt="MuChoMusic benchmark results" />
+          </div>
+          <div class="item">
+            <img src="./static/images/musicbench-g.png" alt="MusicBench-Global benchmark results" />
+          </div>
+          <div class="item">
+            <img src="./static/images/musicbench-t.png" alt="MusicBench-Temporal benchmark results" />
+          </div>
+          <div class="item">
+            <img src="./static/images/mmau-mini.png" alt="MMAU-mini benchmark results" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="section info-section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@misc{you2026gamma,
+  title     = {GaMMA: Towards Joint Global-Temporal Music Understanding in Large Multimodal Models},
+  author    = {You, Zuyao and Yu, Zhesong and Liu, Mingyu and Zhu, Bilei and Wan, Yuan and Wu, Zuxuan},
+  journal   = {arXiv},
+  year      = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<section class="section info-section">
+  <div class="container has-text-centered">
+    <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=2617ed&w=255&t=tt&d=WdZ1-DVHmxxuWg8-rf9xBvqhOMYfl2najG4vPdEcIl4&co=ffffff&cmn=f7de16&ct=191111'></script>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>Template from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, thanks!</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  const audioCardState = new WeakMap();
+
+  function getAudioCardState(card) {
+    let state = audioCardState.get(card);
+    if (!state) {
+      state = { inited: false, seeking: false, settling: false, wasPlaying: false, seekToken: 0, blobifyPromise: null };
+      audioCardState.set(card, state);
+    }
+    return state;
+  }
+
+  function clamp01(v) {
+    return Math.min(1, Math.max(0, v));
+  }
+
+  function getFallbackDuration(card, audio) {
+    const raw = (audio && audio.getAttribute('data-duration')) || (card && card.getAttribute('data-duration')) || '';
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function getEffectiveDuration(audio, card) {
+    const d = audio ? audio.duration : 0;
+    if (Number.isFinite(d) && d > 0) return d;
+    return getFallbackDuration(card, audio);
+  }
+
+  function ensureAudioSrc(audio) {
+    if (!audio) return false;
+    if (audio.currentSrc || audio.src) return true;
+    const src = audio.getAttribute('data-src') || '';
+    if (!src) return false;
+    audio.src = src;
+    return true;
+  }
+
+  function waitForAudioMetadata(audio, timeoutMs) {
+    if (!audio) return Promise.resolve(false);
+    if (audio.readyState >= 1) return Promise.resolve(true);
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = (ok) => {
+        if (done) return;
+        done = true;
+        audio.removeEventListener('loadedmetadata', onOk);
+        audio.removeEventListener('error', onErr);
+        window.clearTimeout(t);
+        resolve(ok);
+      };
+      const onOk = () => finish(true);
+      const onErr = () => finish(false);
+      const t = window.setTimeout(() => finish(false), timeoutMs);
+      audio.addEventListener('loadedmetadata', onOk, { once: true });
+      audio.addEventListener('error', onErr, { once: true });
+      try { audio.load(); } catch (_) {}
+    });
+  }
+
+  function waitForSeekReady(audio, targetTime, timeoutMs) {
+    if (!audio) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = (ok) => {
+        if (done) return;
+        done = true;
+        audio.removeEventListener('seeked', onTick);
+        audio.removeEventListener('timeupdate', onTick);
+        audio.removeEventListener('waiting', onTick);
+        audio.removeEventListener('stalled', onTick);
+        audio.removeEventListener('error', onErr);
+        window.clearTimeout(t);
+        resolve(ok);
+      };
+      const check = () => {
+        const ct = audio.currentTime;
+        if (Number.isFinite(ct) && Math.abs(ct - targetTime) < 0.8) finish(true);
+      };
+      const onTick = () => check();
+      const onErr = () => finish(false);
+      const t = window.setTimeout(() => finish(false), timeoutMs);
+      audio.addEventListener('seeked', onTick);
+      audio.addEventListener('timeupdate', onTick);
+      audio.addEventListener('waiting', onTick);
+      audio.addEventListener('stalled', onTick);
+      audio.addEventListener('error', onErr, { once: true });
+      check();
+    });
+  }
+
+  function hasAssignedSrc(audio) {
+    if (!audio) return false;
+    return Boolean(audio.currentSrc || audio.src);
+  }
+
+  async function seekAndMaybeBlobify(card, audio, state, targetTime) {
+    const dataSrc = audio ? (audio.getAttribute('data-src') || '') : '';
+    const canDirectBlobify = !hasAssignedSrc(audio) && Boolean(dataSrc) && targetTime > 0;
+
+    if (canDirectBlobify) {
+      const okBlob = await ensureSeekableAudio(audio, state);
+      if (!okBlob) return false;
+      const metaOk = await waitForAudioMetadata(audio, 6000);
+      if (!metaOk) return false;
+      try { audio.currentTime = targetTime; } catch (_) {}
+      return await waitForSeekReady(audio, targetTime, 4500);
+    }
+
+    ensureAudioSrc(audio);
+    const metaOk = await waitForAudioMetadata(audio, 6000);
+    if (!metaOk) return false;
+
+    try { audio.currentTime = targetTime; } catch (_) {}
+    const ok1 = await waitForSeekReady(audio, targetTime, 4500);
+    if (ok1) return true;
+
+    const okBlob = await ensureSeekableAudio(audio, state);
+    if (!okBlob) return false;
+
+    const metaOk2 = await waitForAudioMetadata(audio, 6000);
+    if (!metaOk2) return false;
+    try { audio.currentTime = targetTime; } catch (_) {}
+    return await waitForSeekReady(audio, targetTime, 4500);
+  }
+
+  async function ensureSeekableAudio(audio, state) {
+    if (!audio) return false;
+    if (audio.dataset && audio.dataset.blobified === '1') return true;
+    if (audio.dataset && audio.dataset.blobifyFailed === '1') return false;
+    if (state.blobifyPromise) return await state.blobifyPromise;
+
+    state.blobifyPromise = (async () => {
+      const url = audio.getAttribute('data-src') || audio.currentSrc || audio.src;
+      if (!url) return false;
+
+      try {
+        const prevTime = audio.currentTime;
+        const wasPaused = audio.paused;
+        try {
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.load();
+        } catch (_) {}
+        const res = await fetch(url, { cache: 'force-cache' });
+        if (!res.ok) throw new Error('fetch failed');
+        const blob = await res.blob();
+        const objUrl = URL.createObjectURL(blob);
+
+        if (audio.dataset) {
+          audio.dataset.blobified = '1';
+          audio.dataset.originalSrc = url;
+          audio.dataset.objectUrl = objUrl;
+        }
+
+        audio.src = objUrl;
+        audio.load();
+
+        await new Promise((resolve) => {
+          const done = () => {
+            audio.removeEventListener('loadedmetadata', done);
+            audio.removeEventListener('error', done);
+            resolve();
+          };
+          audio.addEventListener('loadedmetadata', done, { once: true });
+          audio.addEventListener('error', done, { once: true });
+          window.setTimeout(done, 2500);
+        });
+
+        try {
+          if (Number.isFinite(prevTime) && prevTime > 0) audio.currentTime = prevTime;
+        } catch (_) {}
+
+        if (!wasPaused) {
+          try {
+            await audio.play();
+          } catch (_) {}
+        }
+
+        return true;
+      } catch (_) {
+        if (audio.dataset) audio.dataset.blobifyFailed = '1';
+        return false;
+      }
+    })();
+
+    const ok = await state.blobifyPromise;
+    state.blobifyPromise = null;
+    return ok;
+  }
+
+  function setAudioUI(card, currentTime, duration, ratio) {
+    const bar = card.querySelector('.audio-progress-bar');
+    const time = card.querySelector('.audio-time');
+
+    const safeDuration = Number.isFinite(duration) ? duration : 0;
+    const safeCurrentTime = Number.isFinite(currentTime) ? currentTime : 0;
+    const safeRatio = Number.isFinite(ratio) ? clamp01(ratio) : (safeDuration > 0 ? safeCurrentTime / safeDuration : 0);
+
+    if (bar) bar.style.width = (safeRatio * 100) + '%';
+    if (time) time.textContent = formatTime(safeCurrentTime) + ' / ' + formatTime(safeDuration);
+  }
+
+  function setPlayButton(card, isPlaying) {
+    const btn = card.querySelector('.audio-play-btn');
+    if (btn) btn.textContent = isPlaying ? '⏸' : '▶';
+  }
+
+  function seekByClientX(card, clientX, commit) {
+    const audio = card.querySelector('audio');
+    const progress = card.querySelector('.audio-progress');
+    if (!audio || !progress) return;
+    ensureAudioSrc(audio);
+
+    const rect = progress.getBoundingClientRect();
+    const ratio = rect.width > 0 ? clamp01((clientX - rect.left) / rect.width) : 0;
+    const duration = getEffectiveDuration(audio, card);
+    if (Number.isFinite(duration) && duration > 0) {
+      const nextTime = ratio * duration;
+      if (commit || Number.isFinite(nextTime)) {
+        try {
+          audio.currentTime = nextTime;
+        } catch (_) {
+        }
+      }
+      setAudioUI(card, nextTime, duration, ratio);
+    } else {
+      setAudioUI(card, 0, 0, ratio);
+    }
+  }
+
+  function initAudioCard(card) {
+    const state = getAudioCardState(card);
+    if (state.inited) return;
+
+    const audio = card.querySelector('audio');
+    const progress = card.querySelector('.audio-progress');
+    const playBtn = card.querySelector('.audio-play-btn');
+    if (!audio || !progress) {
+      state.inited = true;
+      return;
+    }
+
+    setAudioUI(card, audio.currentTime, getEffectiveDuration(audio, card), 0);
+
+    if (playBtn) {
+      playBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    }
+
+    progress.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    progress.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      progress.setPointerCapture(e.pointerId);
+
+      state.seeking = true;
+      state.wasPlaying = !audio.paused;
+      if (state.wasPlaying) {
+        audio.pause();
+        card.classList.remove('playing');
+        setPlayButton(card, false);
+      }
+
+      seekByClientX(card, e.clientX, true);
+    });
+
+    progress.addEventListener('pointermove', (e) => {
+      if (!state.seeking) return;
+      e.preventDefault();
+      seekByClientX(card, e.clientX, true);
+    });
+
+    const endSeek = (e) => {
+      if (!state.seeking) return;
+      e.preventDefault();
+      ensureAudioSrc(audio);
+
+      const rect = progress.getBoundingClientRect();
+      const ratio = rect.width > 0 ? clamp01((e.clientX - rect.left) / rect.width) : 0;
+      const duration = getEffectiveDuration(audio, card);
+      const nextTime = duration > 0 ? ratio * duration : 0;
+
+      state.seeking = false;
+      state.settling = true;
+      const token = ++state.seekToken;
+
+      if (duration > 0) {
+        setAudioUI(card, nextTime, duration, ratio);
+      } else {
+        setAudioUI(card, 0, 0, ratio);
+      }
+
+      window.setTimeout(async () => {
+        if (token !== state.seekToken) return;
+        if (duration > 0) await seekAndMaybeBlobify(card, audio, state, nextTime);
+        if (token !== state.seekToken) return;
+
+        state.settling = false;
+        const d2 = getEffectiveDuration(audio, card);
+        const c2 = audio.currentTime;
+        const r2 = d2 > 0 ? c2 / d2 : 0;
+        setAudioUI(card, c2, d2, r2);
+
+        if (state.wasPlaying) {
+          try {
+            await audio.play();
+          } catch (_) {}
+          card.classList.add('playing');
+          setPlayButton(card, true);
+        }
+      }, 220);
+    };
+
+    progress.addEventListener('pointerup', endSeek);
+    progress.addEventListener('pointercancel', endSeek);
+
+    audio.addEventListener('timeupdate', () => {
+      if (state.seeking || state.settling) return;
+      const duration = getEffectiveDuration(audio, card);
+      const currentTime = audio.currentTime;
+      const ratio = Number.isFinite(duration) && duration > 0 ? currentTime / duration : 0;
+      setAudioUI(card, currentTime, duration, ratio);
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      const duration = getEffectiveDuration(audio, card);
+      setAudioUI(card, audio.currentTime, duration, duration > 0 ? audio.currentTime / duration : 0);
+      setPlayButton(card, !audio.paused);
+    });
+
+    audio.addEventListener('play', () => {
+      card.classList.add('playing');
+      setPlayButton(card, true);
+    });
+
+    audio.addEventListener('pause', () => {
+      card.classList.remove('playing');
+      setPlayButton(card, false);
+    });
+
+    audio.addEventListener('ended', () => {
+      card.classList.remove('playing');
+      setPlayButton(card, false);
+    });
+
+    state.inited = true;
+  }
+
+  function toggleAudio(card) {
+    initAudioCard(card);
+    const state = getAudioCardState(card);
+    if (state.seeking || state.settling) return;
+
+    const audio = card.querySelector('audio');
+    if (!audio) return;
+    ensureAudioSrc(audio);
+
+    if (audio.paused) {
+      audio.play();
+      card.classList.add('playing');
+      setPlayButton(card, true);
+    } else {
+      audio.pause();
+      card.classList.remove('playing');
+      setPlayButton(card, false);
+    }
+  }
+
+  function formatTime(sec) {
+    if (isNaN(sec)) return '00:00';
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = Math.floor(sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function pauseAudioCard(card) {
+    if (!card) return;
+    const audio = card.querySelector('audio');
+    if (!audio) return;
+    try { audio.pause(); } catch (_) {}
+  }
+
+  function attachDemoSectionControls() {
+    const sectionAnchors = Array.from(document.querySelectorAll('.section-intro[id^="sec-"]'));
+    const orderedNodes = Array.from(document.querySelectorAll('.section-intro[id^="sec-"], .card.section-intro'));
+    const grouped = new Map();
+
+    let currentAnchor = null;
+    orderedNodes.forEach((node) => {
+      if (node.matches('.section-intro[id^="sec-"]')) {
+        currentAnchor = node;
+        if (!grouped.has(node)) grouped.set(node, []);
+        return;
+      }
+
+      if (currentAnchor) grouped.get(currentAnchor).push(node);
+    });
+
+    sectionAnchors.forEach((anchor) => {
+      const cards = grouped.get(anchor) || [];
+
+      if (cards.length <= 1) return;
+
+      anchor.classList.add('demo-section-heading');
+      const state = { cards, index: 0, expanded: false };
+
+      const update = () => {
+        state.cards.forEach((card, index) => {
+          const shouldShow = state.expanded || index === state.index;
+          card.classList.toggle('is-hidden-by-demo-nav', !shouldShow);
+          card.classList.toggle('is-expanded-all', state.expanded);
+          if (!shouldShow) pauseAudioCard(card);
+
+          const counter = card.querySelector('.demo-counter');
+          const prevBtn = card.querySelector('.demo-prev-btn');
+          const nextBtn = card.querySelector('.demo-next-btn');
+          const expandBtn = card.querySelector('.demo-expand-btn');
+
+          if (counter) counter.textContent = `${index + 1} / ${state.cards.length}`;
+          if (prevBtn) prevBtn.disabled = state.expanded || state.index === 0;
+          if (nextBtn) nextBtn.disabled = state.expanded || state.index === state.cards.length - 1;
+          if (expandBtn) expandBtn.textContent = state.expanded ? 'Collapse demos' : 'Expand all demos';
+        });
+      };
+
+      const goTo = (nextIndex) => {
+        state.index = Math.max(0, Math.min(nextIndex, state.cards.length - 1));
+        state.expanded = false;
+        update();
+      };
+
+      const toggleExpanded = () => {
+        state.expanded = !state.expanded;
+        update();
+      };
+
+      state.cards.forEach((card, index) => {
+        const header = card.querySelector('.card-header');
+        if (!header || header.querySelector('.demo-header-controls')) return;
+
+        const controls = document.createElement('div');
+        controls.className = 'demo-header-controls';
+        controls.innerHTML = `
+          <div class="demo-nav-group">
+            <button class="demo-nav-btn demo-prev-btn" type="button" aria-label="Previous demo" title="Previous demo">&lt;</button>
+            <span class="demo-counter"></span>
+            <button class="demo-nav-btn demo-next-btn" type="button" aria-label="Next demo" title="Next demo">&gt;</button>
+          </div>
+          <button class="demo-expand-btn" type="button"></button>
+        `;
+
+        const prevBtn = controls.querySelector('.demo-prev-btn');
+        const nextBtn = controls.querySelector('.demo-next-btn');
+        const expandBtn = controls.querySelector('.demo-expand-btn');
+
+        prevBtn.addEventListener('click', () => goTo(state.index - 1));
+        nextBtn.addEventListener('click', () => goTo(state.index + 1));
+        expandBtn.addEventListener('click', toggleExpanded);
+
+        header.appendChild(controls);
+      });
+
+      update();
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  const COPY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
+  const CHECK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`;
+  const copyBtnTimers = new WeakMap();
+
+  function renderJsonPretty(raw) {
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (_) {
+      return null;
+    }
+    const text = JSON.stringify(data, null, 2);
+    const lines = text.split('\n');
+    const pad = String(lines.length).length;
+    const body = lines.map((line, idx) => {
+      const no = String(idx + 1).padStart(pad, ' ');
+      return `<div class="json-line"><span class="json-lno">${escapeHtml(no)}</span><span class="json-txt">${escapeHtml(line)}</span></div>`;
+    }).join('');
+    const encodedRaw = escapeHtml(encodeURIComponent(raw));
+    return `
+<div class="json-block">
+  <div class="json-header">
+    <span class="json-lang">json</span>
+    <button class="json-copy" type="button" data-json-raw="${encodedRaw}" aria-label="Copy" title="Copy">${COPY_ICON}</button>
+  </div>
+  <pre class="json-pre"><code class="json-code">${body}</code></pre>
+</div>`;
+  }
+
+  function renderJsonRaw(raw) {
+    const text = String(raw).replace(/\r/g, '');
+    const lines = text.split('\n');
+    const pad = String(lines.length).length;
+    const body = lines.map((line, idx) => {
+      const no = String(idx + 1).padStart(pad, ' ');
+      return `<div class="json-line"><span class="json-lno">${escapeHtml(no)}</span><span class="json-txt">${escapeHtml(line)}</span></div>`;
+    }).join('');
+    const encodedRaw = escapeHtml(encodeURIComponent(text));
+    return `
+<div class="json-block">
+  <div class="json-header">
+    <span class="json-lang">json</span>
+    <button class="json-copy" type="button" data-json-raw="${encodedRaw}" aria-label="Copy" title="Copy">${COPY_ICON}</button>
+  </div>
+  <pre class="json-pre"><code class="json-code">${body}</code></pre>
+</div>`;
+  }
+
+  function setCopySuccess(btn) {
+    const prev = btn.innerHTML;
+    const t = copyBtnTimers.get(btn);
+    if (t) window.clearTimeout(t);
+    btn.innerHTML = CHECK_ICON;
+    btn.classList.add('success');
+    const nt = window.setTimeout(() => {
+      btn.innerHTML = prev;
+      btn.classList.remove('success');
+    }, 1600);
+    copyBtnTimers.set(btn, nt);
+  }
+
+  async function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+
+  function renderTextWithTime(text) {
+    const s = String(text);
+    const re = /\b\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}\b|\b\d{1,2}:\d{2}\b/g;
+    let last = 0;
+    let m;
+    const parts = [];
+    while ((m = re.exec(s)) !== null) {
+      if (m.index > last) parts.push(escapeHtml(s.slice(last, m.index)));
+      parts.push(`<span class="time-range">${escapeHtml(m[0])}</span>`);
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) parts.push(escapeHtml(s.slice(last)));
+    return parts.join('');
+  }
+
+  function renderBoldAndTime(text) {
+    const s = String(text);
+    const out = [];
+    let i = 0;
+    while (i < s.length) {
+      const open = s.indexOf('**', i);
+      if (open === -1) {
+        out.push(renderTextWithTime(s.slice(i)));
+        break;
+      }
+      const close = s.indexOf('**', open + 2);
+      if (close === -1) {
+        out.push(renderTextWithTime(s.slice(i)));
+        break;
+      }
+      out.push(renderTextWithTime(s.slice(i, open)));
+      out.push(`<strong>${renderTextWithTime(s.slice(open + 2, close))}</strong>`);
+      i = close + 2;
+    }
+    return out.join('');
+  }
+
+  function renderInline(text) {
+    const s = String(text);
+    const out = [];
+    let i = 0;
+    while (i < s.length) {
+      const open = s.indexOf('`', i);
+      if (open === -1) {
+        out.push(renderBoldAndTime(s.slice(i)));
+        break;
+      }
+      const close = s.indexOf('`', open + 1);
+      if (close === -1) {
+        out.push(renderBoldAndTime(s.slice(i)));
+        break;
+      }
+      out.push(renderBoldAndTime(s.slice(i, open)));
+      out.push(`<code>${escapeHtml(s.slice(open + 1, close))}</code>`);
+      i = close + 1;
+    }
+    return out.join('');
+  }
+
+  function normalizeChordName(chord) {
+    return String(chord).trim().replace(/\s*:\s*/g, ':').replace(/\s+/g, ' ');
+  }
+
+  function renderInlineWithChord(text) {
+    const s = String(text);
+    const re = /\[\s*['"](\d{1,2}:\d{2})['"]\s*,\s*['"]([^'"\]]+)['"]\s*\]|([A-G](?:#|b)?\s*:\s*[A-Za-z0-9#:+\-]+)\s*\(\s*(\d{1,2}:\d{2})\s*\)/g;
+    const out = [];
+    let last = 0;
+    let m;
+    while ((m = re.exec(s)) !== null) {
+      if (m.index > last) out.push(renderInline(s.slice(last, m.index)));
+      const time = m[1] || m[4];
+      const chord = m[2] || m[3];
+      out.push(`<code>${escapeHtml(time)}</code> <code>${escapeHtml(normalizeChordName(chord))}</code>`);
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) out.push(renderInline(s.slice(last)));
+    return out.join('');
+  }
+
+  function renderLineRich(line) {
+    const m = String(line).match(/^([A-Za-z][A-Za-z0-9\s\-]{0,30}):\s*(.*)$/);
+    if (m) {
+      if (/^[A-G](?:#|b)?$/.test(m[1].trim())) {
+        return renderInlineWithChord(line);
+      }
+      const key = renderInline(m[1]);
+      const val = renderInlineWithChord(m[2]);
+      return `<strong>${key}:</strong> ${val}`;
+    }
+    return renderInlineWithChord(line);
+  }
+
+  function isLikelyHeadingLine(line) {
+    if (!line) return false;
+    if (/^(Intro|Verse\s*\d+|Chorus\s*\d+|Bridge\s*\d+|Pre-?Chorus\s*\d+|Interlude\s*\d+|Guitar\s+Solo|Outro-?Chorus|Outro|Hook|Breakdown)\b/i.test(line)) return true;
+    return false;
+  }
+
+  function renderMarkdown(md) {
+    const lines = String(md).replace(/\r/g, '').split('\n');
+    const blocks = [];
+
+    let inCode = false;
+    let codeLines = [];
+    let cur = [];
+    let listItems = [];
+
+    const flushParagraph = () => {
+      if (cur.length === 0) return;
+      blocks.push({ type: 'paragraph', lines: cur });
+      cur = [];
+    };
+
+    const flushList = () => {
+      if (listItems.length === 0) return;
+      blocks.push({ type: 'list', items: listItems });
+      listItems = [];
+    };
+
+    const flushCode = () => {
+      blocks.push({ type: 'code', text: codeLines.join('\n') });
+      codeLines = [];
+    };
+
+    for (const raw of lines) {
+      const line = raw;
+      if (line.trim().startsWith('```')) {
+        if (inCode) {
+          inCode = false;
+          flushCode();
+        } else {
+          flushParagraph();
+          flushList();
+          inCode = true;
+        }
+        continue;
+      }
+
+      if (inCode) {
+        codeLines.push(line);
+        continue;
+      }
+
+      if (line.trim() === '') {
+        flushParagraph();
+        flushList();
+        continue;
+      }
+
+      const headingMatch = line.match(/^(#{1,6})\s+(.*)$/);
+      if (headingMatch) {
+        flushParagraph();
+        flushList();
+        blocks.push({ type: 'heading', level: headingMatch[1].length, text: headingMatch[2] });
+        continue;
+      }
+
+      const listMatch = line.match(/^\s*[-*+]\s+(.*)$/);
+      if (listMatch) {
+        flushParagraph();
+        listItems.push(listMatch[1]);
+        continue;
+      }
+
+      flushList();
+      cur.push(line);
+    }
+
+    flushParagraph();
+    flushList();
+    if (inCode) flushCode();
+
+    const html = [];
+    for (const block of blocks) {
+      if (block.type === 'code') {
+        html.push(`<pre><code>${escapeHtml(block.text)}</code></pre>`);
+        continue;
+      }
+
+      if (block.type === 'heading') {
+        const tagLevel = Math.min(6, Math.max(2, block.level + 1));
+        html.push(`<h${tagLevel}>${renderInline(block.text.trim())}</h${tagLevel}>`);
+        continue;
+      }
+
+      if (block.type === 'list') {
+        const items = block.items.map((it) => `<li>${renderLineRich(it)}</li>`).join('');
+        html.push(`<ul>${items}</ul>`);
+        continue;
+      }
+
+      if (block.type === 'paragraph') {
+        if (block.lines.length === 1 && isLikelyHeadingLine(block.lines[0].trim())) {
+          const line = block.lines[0].trim().replace(/^#{1,6}\s+/, '');
+          html.push(`<h3>${renderInline(line)}</h3>`);
+          continue;
+        }
+
+        const rendered = block.lines.map((l) => {
+          return renderLineRich(l);
+        }).join('<br/>');
+
+        html.push(`<p>${rendered}</p>`);
+      }
+    }
+
+    return html.join('');
+  }
+
+  function looksLikeHtmlDoc(text) {
+    const s = String(text).trimStart();
+    return /^<!doctype\s+html/i.test(s) || /^<html[\s>]/i.test(s) || /^<head[\s>]/i.test(s);
+  }
+
+  function extractFromHtmlDoc(html) {
+    try {
+      const doc = new DOMParser().parseFromString(String(html), 'text/html');
+      const root = doc.querySelector('.markdown-body') || doc.body;
+      if (!root) return null;
+
+      const code = root.querySelector('pre code');
+      const codeText = code && code.textContent ? code.textContent.trim() : '';
+      if (codeText) return codeText;
+
+      const safe = root.cloneNode(true);
+      safe.querySelectorAll('script,style,iframe,noscript').forEach((n) => n.remove());
+      const t = (safe.textContent || '').trim();
+      return t || null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function isChallengePayload(text) {
+    const s = String(text);
+    if (/__CF\$cv\$params/.test(s)) return true;
+    if (/\/cdn-cgi\/challenge-platform\//.test(s)) return true;
+    if (/Just a moment\.{0,3}/i.test(s)) return true;
+    return false;
+  }
+
+  function wait(ms) {
+    return new Promise((r) => window.setTimeout(r, ms));
+  }
+
+  async function fetchConversationText(src) {
+    let lastText = '';
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const res = await fetch(src, { cache: 'no-cache', headers: { Accept: 'text/plain, text/markdown, */*' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const fetched = await res.text();
+      lastText = fetched;
+
+      if (!looksLikeHtmlDoc(fetched)) return fetched;
+
+      const extracted = extractFromHtmlDoc(fetched);
+      if (extracted && !isChallengePayload(extracted)) return extracted;
+      if (!isChallengePayload(fetched)) return extracted || fetched;
+
+      await wait(350 * Math.pow(2, attempt));
+    }
+
+    const extracted = looksLikeHtmlDoc(lastText) ? extractFromHtmlDoc(lastText) : null;
+    return extracted || lastText;
+  }
+
+  async function loadMarkdownInto(el) {
+    const src = el.getAttribute('data-md-src');
+    if (!src) return;
+
+    el.textContent = 'Loading...';
+    try {
+      const md = await fetchConversationText(src);
+      const mode = (el.getAttribute('data-render') || '').toLowerCase();
+      const jsonHtml = renderJsonPretty(md.trim());
+      if (mode === 'json') {
+        el.classList.add('md');
+        el.innerHTML = jsonHtml || renderJsonRaw(md);
+        el.querySelectorAll('.json-copy').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const encoded = btn.getAttribute('data-json-raw') || '';
+            let raw = '';
+            try {
+              raw = decodeURIComponent(encoded);
+            } catch (_) {
+              raw = encoded;
+            }
+            try {
+              await copyToClipboard(raw);
+              setCopySuccess(btn);
+            } catch (_) {}
+          });
+        });
+      } else if (jsonHtml) {
+        el.classList.add('md');
+        el.innerHTML = jsonHtml;
+        el.querySelectorAll('.json-copy').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const encoded = btn.getAttribute('data-json-raw') || '';
+            let raw = '';
+            try {
+              raw = decodeURIComponent(encoded);
+            } catch (_) {
+              raw = encoded;
+            }
+            try {
+              await copyToClipboard(raw);
+              setCopySuccess(btn);
+            } catch (_) {}
+          });
+        });
+      } else {
+        el.classList.add('md');
+        el.innerHTML = renderMarkdown(md);
+      }
+    } catch (_) {
+      el.textContent = 'Failed to load content.';
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.audio-card').forEach(initAudioCard);
+    attachDemoSectionControls();
+    document.querySelectorAll('.assistant-content[data-md-src]').forEach(loadMarkdownInto);
+  });
+</script>
+</body>
+</html>

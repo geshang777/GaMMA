@@ -1,0 +1,1 @@
+La canción es interpretada por una mujer. Su timbre vocal es suave, cálido y tiene un tono ligeramente rasposo que le da un carácter íntimo y cercano. En las partes más bajas de su registro, su voz tiene un matiz tenor, lo cual contribuye a la sensación de vulnerabilidad emocional en las letras.

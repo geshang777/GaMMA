@@ -1,0 +1,1 @@
+The Beatles were a British rock band, formed in Liverpool in 1960. The band's members were John Lennon, Paul McCartney, George Harrison and Ringo Starr. They are regarded as the most influential band of all time and are widely considered to be the most successful and popular music act of the 20th century.
